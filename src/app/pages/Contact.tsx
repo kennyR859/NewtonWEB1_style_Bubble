@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../components/ui/form';
 import { Card, CardContent } from '../components/ui/card';
 import { toast } from 'sonner';
+import { useLanguage } from '../context/LanguageContext';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -21,6 +22,7 @@ const formSchema = z.object({
 });
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -49,9 +51,9 @@ export default function Contact() {
     <div className="font-body text-[#334155]">
       <div className="bg-[#1E3A5F] text-white py-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">Contact Us</h1>
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">{t('contact.page.title')}</h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            Have questions? We're here to help. Reach out to schedule a consultation or learn more.
+            {t('contact.page.subtitle')}
           </p>
         </div>
       </div>
@@ -61,21 +63,21 @@ export default function Contact() {
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
               <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-                <h2 className="font-heading font-bold text-2xl text-[#1E3A5F] mb-6">Send us a Message</h2>
+                <h2 className="font-heading font-bold text-2xl text-[#1E3A5F] mb-6">{t('contact.form.title')}</h2>
 
                 {isSuccess ? (
                   <div className="flex flex-col items-center justify-center py-12 text-center animate-in fade-in zoom-in duration-500">
                     <div className="w-16 h-16 bg-green-100 text-[#059669] rounded-full flex items-center justify-center mb-4">
                       <CheckCircle2 size={32} />
                     </div>
-                    <h3 className="text-xl font-bold text-[#1E3A5F] mb-2">Thank You!</h3>
-                    <p className="text-[#64748B]">Your message has been sent. We will contact you shortly.</p>
+                    <h3 className="text-xl font-bold text-[#1E3A5F] mb-2">{t('contact.form.success.title')}</h3>
+                    <p className="text-[#64748B]">{t('contact.form.success.desc')}</p>
                     <Button
                       variant="outline"
                       className="mt-6"
                       onClick={() => setIsSuccess(false)}
                     >
-                      Send Another Message
+                      {t('contact.form.another')}
                     </Button>
                   </div>
                 ) : (
@@ -86,7 +88,7 @@ export default function Contact() {
                         name="name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Parent/Student Name</FormLabel>
+                            <FormLabel>{t('contact.form.name')}</FormLabel>
                             <FormControl>
                               <Input placeholder="John Doe" {...field} />
                             </FormControl>
@@ -101,7 +103,7 @@ export default function Contact() {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Email</FormLabel>
+                              <FormLabel>{t('contact.form.email')}</FormLabel>
                               <FormControl>
                                 <Input placeholder="john@example.com" {...field} />
                               </FormControl>
@@ -114,7 +116,7 @@ export default function Contact() {
                           name="phone"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Phone Number</FormLabel>
+                              <FormLabel>{t('contact.form.phone')}</FormLabel>
                               <FormControl>
                                 <Input placeholder="(201) 555-0123" {...field} />
                               </FormControl>
@@ -130,17 +132,17 @@ export default function Contact() {
                           name="grade"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Student Grade Level</FormLabel>
+                              <FormLabel>{t('contact.form.grade')}</FormLabel>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                   <SelectTrigger>
-                                    <SelectValue placeholder="Select Grade" />
+                                    <SelectValue placeholder={t('contact.form.grade.select')} />
                                   </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                  <SelectItem value="elementary">Elementary (1-5)</SelectItem>
-                                  <SelectItem value="middle">Middle School (6-8)</SelectItem>
-                                  <SelectItem value="high">High School (9-12)</SelectItem>
+                                  <SelectItem value="elementary">{t('contact.form.grade.elementary')}</SelectItem>
+                                  <SelectItem value="middle">{t('contact.form.grade.middle')}</SelectItem>
+                                  <SelectItem value="high">{t('contact.form.grade.high')}</SelectItem>
                                 </SelectContent>
                               </Select>
                               <FormMessage />
@@ -152,20 +154,20 @@ export default function Contact() {
                           name="subject"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Interested Subject</FormLabel>
+                              <FormLabel>{t('contact.form.subject')}</FormLabel>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                   <SelectTrigger>
-                                    <SelectValue placeholder="Select Subject" />
+                                    <SelectValue placeholder={t('contact.form.subject.select')} />
                                   </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                  <SelectItem value="math">Mathematics</SelectItem>
-                                  <SelectItem value="science">Science</SelectItem>
-                                  <SelectItem value="english">English/Writing</SelectItem>
-                                  <SelectItem value="test_prep">SAT/ACT Prep</SelectItem>
-                                  <SelectItem value="counseling">College Counseling</SelectItem>
-                                  <SelectItem value="other">Other</SelectItem>
+                                  <SelectItem value="math">{t('contact.form.subject.math')}</SelectItem>
+                                  <SelectItem value="science">{t('contact.form.subject.science')}</SelectItem>
+                                  <SelectItem value="english">{t('contact.form.subject.english')}</SelectItem>
+                                  <SelectItem value="test_prep">{t('contact.form.subject.prep')}</SelectItem>
+                                  <SelectItem value="counseling">{t('contact.form.subject.counseling')}</SelectItem>
+                                  <SelectItem value="other">{t('contact.form.subject.other')}</SelectItem>
                                 </SelectContent>
                               </Select>
                               <FormMessage />
@@ -179,10 +181,10 @@ export default function Contact() {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Message (Optional)</FormLabel>
+                            <FormLabel>{t('contact.form.message')}</FormLabel>
                             <FormControl>
                               <Textarea
-                                placeholder="Tell us more about your goals or questions..."
+                                placeholder={t('contact.form.message.placeholder')}
                                 className="min-h-[120px]"
                                 {...field}
                               />
@@ -193,7 +195,7 @@ export default function Contact() {
                       />
 
                       <Button type="submit" className="w-full bg-[#1E3A5F] hover:bg-[#152943]" disabled={isSubmitting}>
-                        {isSubmitting ? "Sending..." : "Send Message"}
+                        {isSubmitting ? t('contact.form.sending') : t('contact.form.submit')}
                         {!isSubmitting && <Send size={16} className="ml-2" />}
                       </Button>
                     </form>
@@ -205,14 +207,14 @@ export default function Contact() {
             <div className="space-y-8">
               <Card className="bg-[#F8FAFC] border-none shadow-md">
                 <CardContent className="p-8 space-y-6">
-                  <h3 className="font-heading font-bold text-xl text-[#1E3A5F] mb-4">Contact Information</h3>
+                  <h3 className="font-heading font-bold text-xl text-[#1E3A5F] mb-4">{t('contact.info.title')}</h3>
 
                   <div className="flex items-start gap-4">
                     <div className="bg-white p-3 rounded-full text-[#059669] shadow-sm">
                       <MapPin size={24} />
                     </div>
                     <div>
-                      <p className="font-bold text-[#1E3A5F]">Address</p>
+                      <p className="font-bold text-[#1E3A5F]">{t('contact.info.address')}</p>
                       <p className="text-[#64748B]">2175 Lemoine Ave #304<br />Fort Lee, NJ 07024</p>
                     </div>
                   </div>
@@ -222,7 +224,7 @@ export default function Contact() {
                       <Phone size={24} />
                     </div>
                     <div>
-                      <p className="font-bold text-[#1E3A5F]">Phone</p>
+                      <p className="font-bold text-[#1E3A5F]">{t('contact.info.phone')}</p>
                       <p className="text-[#64748B]">(201) 252-7252</p>
                     </div>
                   </div>
@@ -232,7 +234,7 @@ export default function Contact() {
                       <Mail size={24} />
                     </div>
                     <div>
-                      <p className="font-bold text-[#1E3A5F]">Email</p>
+                      <p className="font-bold text-[#1E3A5F]">{t('contact.info.email')}</p>
                       <p className="text-[#64748B]">Kenny@newtonschool.net</p>
                     </div>
                   </div>
@@ -242,10 +244,10 @@ export default function Contact() {
                       <Clock size={24} />
                     </div>
                     <div>
-                      <p className="font-bold text-[#1E3A5F]">Hours</p>
-                      <p className="text-[#64748B]">Mon-Fri: 3:00 PM - 9:00 PM</p>
-                      <p className="text-[#64748B]">Sat: 10:00 AM - 6:00 PM</p>
-                      <p className="text-[#64748B] text-sm italic mt-1">(Closed Sundays)</p>
+                      <p className="font-bold text-[#1E3A5F]">{t('contact.info.hours')}</p>
+                      <p className="text-[#64748B]">{t('contact.info.hours.weekday')}</p>
+                      <p className="text-[#64748B]">{t('contact.info.hours.weekend')}</p>
+                      <p className="text-[#64748B] text-sm italic mt-1">{t('contact.info.hours.closed')}</p>
                     </div>
                   </div>
                 </CardContent>

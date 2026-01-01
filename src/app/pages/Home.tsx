@@ -1,103 +1,168 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, BookOpen, Users, Trophy, Star, CheckCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, Users, Trophy, Star, CheckCircle, Sparkles, TrendingUp, Award, Target, Zap, GraduationCap } from 'lucide-react';
 import { Button } from '../components/ui/button';
-import { Card, CardContent } from '../components/ui/card';
+import { GlassCard, GradientCard, FeatureCard, DarkCard } from '../components/ui/card';
+import { useLanguage } from '../context/LanguageContext';
+import FloatingOrbs from '../components/FloatingOrbs';
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1758270705172-07b53627dfcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaXZlcnNlJTIwc3R1ZGVudHMlMjBzdHVkeWluZyUyMGluJTIwbW9kZXJuJTIwY2xhc3Nyb29tfGVufDF8fHx8MTc2NzEyNjAyNHww&ixlib=rb-4.1.0&q=80&w=1080";
-const FEATURE_IMAGE = "https://images.unsplash.com/photo-1762972922113-878e5223711f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBzY2hvb2wlMjBleHRlcmlvciUyMGFyY2hpdGVjdHVyZXxlbnwxfHx8fDE3NjcxMjYwMjl8MA&ixlib=rb-4.1.0&q=80&w=1080";
+const HERO_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=1080";
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
 };
 
 const staggerContainer = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
 };
 
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
-    <div className="font-body text-[#334155]">
+    <div className="font-['Inter',sans-serif] text-[#1E293B] bg-[#FAFBFC]">
       {/* Hero Section */}
-      <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={HERO_IMAGE}
-            alt="Students studying"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[#1E3A5F]/80 mix-blend-multiply" />
-        </div>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Background Mesh Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/5 via-transparent to-[#06B6D4]/5" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#7C3AED]/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#06B6D4]/10 rounded-full blur-[120px]" />
 
-        <div className="container relative z-10 px-4 md:px-6 text-center text-white">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="max-w-4xl mx-auto space-y-6"
-          >
-            <motion.h1 variants={fadeInUp} className="font-heading font-bold text-4xl md:text-6xl lg:text-7xl leading-tight">
-              Principles First,<br />Success Follows
-            </motion.h1>
-            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto">
-              At Newton School, we don't just teach answers. We cultivate the deep understanding and critical thinking skills that top universities demand.
-            </motion.p>
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-              <Button asChild size="lg" className="bg-[#059669] hover:bg-[#047857] text-white text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-[#059669]/30 transition-all">
-                <Link to="/contact">Book a Consultation</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="bg-transparent border-white text-white hover:bg-white hover:text-[#1E3A5F] text-lg px-8 py-6 rounded-xl">
-                <Link to="/curriculum">Explore Curriculum</Link>
-              </Button>
+        {/* Interactive Floating Orbs - Mouse repulsion effect */}
+        <FloatingOrbs />
+
+        <div className="container relative z-10 px-4 md:px-6 py-32">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Text Content */}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={staggerContainer}
+              className="text-center lg:text-left space-y-8"
+            >
+              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-md border border-black/5">
+                <span className="w-2 h-2 bg-[#10B981] rounded-full animate-pulse" />
+                <span className="text-sm font-medium text-[#64748B]">{t('hero.badge')}</span>
+              </motion.div>
+
+              <motion.h1 variants={fadeInUp} className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight">
+                <span className="text-[#1E293B]">{t('hero.title1')}</span>
+                <br />
+                <span className="bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] bg-clip-text text-transparent">
+                  {t('hero.title2')}
+                </span>
+              </motion.h1>
+
+              <motion.p variants={fadeInUp} className="text-lg text-[#64748B] max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                {t('hero.description')}
+              </motion.p>
+
+              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Button asChild size="xl">
+                  <Link to="/contact" className="flex items-center gap-2">
+                    <span>{t('hero.cta1')}</span>
+                    <ArrowRight size={18} />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="xl">
+                  <Link to="/curriculum">{t('hero.cta2')}</Link>
+                </Button>
+              </motion.div>
+
+              {/* Trust Badges */}
+              <motion.div variants={fadeInUp} className="flex flex-wrap gap-6 justify-center lg:justify-start pt-4">
+                {[
+                  { value: "98%", label: t('hero.stat1') },
+                  { value: "15+", label: t('hero.stat2') },
+                  { value: "500+", label: t('hero.stat3') },
+                ].map((stat, i) => (
+                  <div key={i} className="text-center">
+                    <div className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-2xl bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] bg-clip-text text-transparent">{stat.value}</div>
+                    <div className="text-xs text-[#64748B] font-medium">{stat.label}</div>
+                  </div>
+                ))}
+              </motion.div>
             </motion.div>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="py-12 bg-white -mt-10 relative z-20 container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-100">
-          {[
-            { label: "Years Experience", value: "15+" },
-            { label: "Students Taught", value: "500+" },
-            { label: "University Acceptance", value: "98%" },
-            { label: "Parent Satisfaction", value: "95%" },
-          ].map((stat, index) => (
-            <div key={index} className="text-center space-y-2">
-              <div className="font-heading font-bold text-3xl md:text-4xl text-[#1E3A5F]">{stat.value}</div>
-              <div className="text-sm md:text-base text-[#64748B] font-medium uppercase tracking-wide">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Value Proposition */}
-      <section className="py-20 md:py-28 bg-[#F8FAFC]">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-[#1E3A5F] mb-4">Why Newton School?</h2>
-            <p className="text-[#64748B] text-lg">We provide a learning environment that goes beyond rote memorization, focusing on the fundamental principles that drive academic excellence.</p>
+            {/* Hero Image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              <div className="relative">
+                {/* Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED] to-[#06B6D4] rounded-3xl blur-2xl opacity-20 scale-105" />
+                <img
+                  src={HERO_IMAGE}
+                  alt="Students collaborating"
+                  className="relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/3] border border-white/50"
+                />
+                {/* Floating Stats Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6, duration: 0.5 }}
+                  className="absolute -bottom-6 -left-6 md:left-6"
+                >
+                  <GlassCard className="p-4 flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#06B6D4] flex items-center justify-center text-white">
+                      <TrendingUp size={24} />
+                    </div>
+                    <div>
+                      <div className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-lg text-[#1E293B]">+360 pts</div>
+                      <div className="text-sm text-[#64748B]">{t('hero.floatingStat')}</div>
+                    </div>
+                  </GlassCard>
+                </motion.div>
+              </div>
+            </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-24 md:py-32 relative">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-2xl mx-auto mb-16"
+          >
+            <span className="inline-flex items-center gap-2 text-[#7C3AED] font-semibold text-sm mb-4 tracking-wide uppercase">
+              <Zap size={16} />
+              {t('features.subtitle')}
+            </span>
+            <h2 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-3xl md:text-4xl text-[#1E293B] mb-4 tracking-tight">
+              {t('features.title')}
+            </h2>
+            <p className="text-[#64748B] text-lg">
+              {t('features.description')}
+            </p>
+          </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: BookOpen,
-                title: "Deep Understanding",
-                desc: "We focus on the 'why' behind every concept, ensuring students build a solid foundation for advanced learning."
+                icon: <BookOpen size={28} />,
+                title: t('features.item1.title'),
+                desc: t('features.item1.desc')
               },
               {
-                icon: Trophy,
-                title: "Proven Results",
-                desc: "Our students consistently achieve top scores in standardized tests and gain admission to prestigious universities."
+                icon: <Trophy size={28} />,
+                title: t('features.item2.title'),
+                desc: t('features.item2.desc')
               },
               {
-                icon: Users,
-                title: "Personalized Care",
-                desc: "With small class sizes and dedicated mentorship, every student receives the attention they need to thrive."
+                icon: <Users size={28} />,
+                title: t('features.item3.title'),
+                desc: t('features.item3.desc')
               }
             ].map((feature, i) => (
               <motion.div
@@ -105,14 +170,13 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-                className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100"
+                transition={{ delay: i * 0.1, duration: 0.5 }}
               >
-                <div className="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-[#2563EB]">
-                  <feature.icon size={28} />
-                </div>
-                <h3 className="font-heading font-bold text-xl text-[#1E3A5F] mb-3">{feature.title}</h3>
-                <p className="text-[#64748B] leading-relaxed">{feature.desc}</p>
+                <FeatureCard
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.desc}
+                />
               </motion.div>
             ))}
           </div>
@@ -120,109 +184,211 @@ export default function Home() {
       </section>
 
       {/* About Preview */}
-      <section className="py-20 md:py-28">
+      <section className="py-24 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div className="absolute inset-4 bg-gradient-to-br from-[#7C3AED]/20 to-[#06B6D4]/20 rounded-3xl blur-2xl" />
               <img
-                src={FEATURE_IMAGE}
-                alt="School Philosophy"
-                className="rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800"
+                alt="Learning Together"
+                className="relative rounded-3xl shadow-xl w-full object-cover aspect-[4/3]"
               />
-              <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl max-w-xs hidden md:block">
-                <p className="font-heading font-bold text-[#1E3A5F] text-lg italic">"Education is not the learning of facts, but the training of the mind to think."</p>
-                <p className="text-[#64748B] text-sm mt-2">- Albert Einstein</p>
-              </div>
-            </div>
-            <div className="space-y-6">
-              <span className="text-[#059669] font-bold tracking-widest uppercase text-sm">About Us</span>
-              <h2 className="font-heading font-bold text-3xl md:text-5xl text-[#1E3A5F] leading-tight">
-                Developing Future Leaders Through True Education
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="space-y-6"
+            >
+              <span className="inline-flex items-center gap-2 text-[#7C3AED] font-semibold text-sm tracking-wide uppercase">
+                <Award size={16} />
+                {t('about.subtitle')}
+              </span>
+              <h2 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-3xl md:text-4xl text-[#1E293B] leading-tight tracking-tight">
+                {t('about.title')}
               </h2>
               <p className="text-[#64748B] text-lg leading-relaxed">
-                At Newton School, we believe that every student has the potential to excel when they understand the fundamental principles of what they are learning. Our curriculum is designed to challenge students, encourage curiosity, and build the confidence needed for academic success.
+                {t('about.description')}
               </p>
               <ul className="space-y-4 pt-4">
                 {[
-                  "Experienced educators with proven track records",
-                  "Curriculum aligned with top university standards",
-                  "Focus on critical thinking and problem solving"
+                  t('about.point1'),
+                  t('about.point2'),
+                  t('about.point3')
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-[#334155]">
-                    <CheckCircle className="text-[#059669] shrink-0" size={20} />
-                    <span>{item}</span>
+                  <li key={i} className="flex items-center gap-3">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#7C3AED]/10 to-[#06B6D4]/10 flex items-center justify-center">
+                      <CheckCircle className="text-[#7C3AED]" size={14} />
+                    </div>
+                    <span className="text-[#1E293B]">{item}</span>
                   </li>
                 ))}
               </ul>
               <div className="pt-6">
-                <Button asChild className="bg-[#1E3A5F] text-white hover:bg-[#152943] rounded-xl px-8 h-12">
-                  <Link to="/about">Meet Our Principal</Link>
+                <Button asChild variant="secondary" size="lg">
+                  <Link to="/about" className="flex items-center gap-2">
+                    <span>{t('about.cta')}</span>
+                    <ArrowRight size={16} />
+                  </Link>
                 </Button>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Curriculum Preview */}
-      <section className="py-20 bg-[#1E3A5F] text-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div className="max-w-2xl">
-              <span className="text-[#059669] font-bold tracking-widest uppercase text-sm mb-2 block">Curriculum</span>
-              <h2 className="font-heading font-bold text-3xl md:text-4xl">Tailored Programs for Every Level</h2>
+      {/* Programs Section - Dark */}
+      <section className="py-24 md:py-32 bg-[#0F172A] relative overflow-hidden">
+        {/* Background Effects */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#7C3AED]/20 rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#06B6D4]/20 rounded-full blur-[150px]" />
+
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+            <div>
+              <span className="inline-flex items-center gap-2 text-[#7C3AED] font-semibold text-sm mb-4 tracking-wide uppercase">
+                <GraduationCap size={16} />
+                {t('programs.subtitle')}
+              </span>
+              <h2 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-3xl md:text-4xl text-white tracking-tight">
+                {t('programs.title')}
+              </h2>
             </div>
-            <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white hover:text-[#1E3A5F] rounded-xl">
-              <Link to="/curriculum">View All Programs</Link>
+            <Button asChild variant="glass">
+              <Link to="/curriculum" className="flex items-center gap-2">
+                <span>{t('programs.viewAll')}</span>
+                <ArrowRight size={16} />
+              </Link>
             </Button>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                title: "Elementary School",
-                desc: "Building strong foundations in math and reading through interactive learning.",
-                tags: ["Grades 1-5", "Math", "English"]
+                title: t('programs.elem.title'),
+                subtitle: t('programs.elem.grades'),
+                desc: t('programs.elem.desc'),
+                tags: [t('programs.elem.tag1'), t('programs.elem.tag2'), t('programs.elem.tag3')],
+                gradient: "from-[#7C3AED] to-[#A78BFA]"
               },
               {
-                title: "Middle School",
-                desc: "Developing critical thinking and advanced problem-solving skills for high school prep.",
-                tags: ["Grades 6-8", "Pre-Algebra", "Science"]
+                title: t('programs.mid.title'),
+                subtitle: t('programs.mid.grades'),
+                desc: t('programs.mid.desc'),
+                tags: [t('programs.mid.tag1'), t('programs.mid.tag2'), t('programs.mid.tag3')],
+                gradient: "from-[#06B6D4] to-[#22D3EE]"
               },
               {
-                title: "High School & Test Prep",
-                desc: "Rigorous preparation for SAT/ACT and college-level coursework.",
-                tags: ["Grades 9-12", "SAT/ACT", "Calculus"]
+                title: t('programs.high.title'),
+                subtitle: t('programs.high.grades'),
+                desc: t('programs.high.desc'),
+                tags: [t('programs.high.tag1'), t('programs.high.tag2'), t('programs.high.tag3')],
+                gradient: "from-[#F59E0B] to-[#FBBF24]"
               }
             ].map((program, i) => (
-              <Card key={i} className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors text-white">
-                <CardContent className="p-8 space-y-4">
-                  <h3 className="font-heading font-bold text-xl">{program.title}</h3>
-                  <p className="text-gray-300">{program.desc}</p>
-                  <div className="flex flex-wrap gap-2 pt-2">
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+              >
+                <DarkCard className="h-full p-8 hover:border-[#7C3AED]/30 group">
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${program.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <Target size={24} className="text-white" />
+                  </div>
+                  <div className="text-sm font-medium text-[#64748B] mb-1">{program.subtitle}</div>
+                  <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-xl text-white mb-3">{program.title}</h3>
+                  <p className="text-[#94A3B8] mb-6">{program.desc}</p>
+                  <div className="flex flex-wrap gap-2">
                     {program.tags.map(tag => (
-                      <span key={tag} className="text-xs font-medium bg-white/10 px-3 py-1 rounded-full text-blue-200">
+                      <span key={tag} className="text-xs font-medium bg-white/5 px-3 py-1.5 rounded-full text-[#94A3B8] border border-white/10">
                         {tag}
                       </span>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
+                </DarkCard>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 bg-gradient-to-br from-[#059669] to-[#0D9488]">
-        <div className="container mx-auto px-4 text-center text-white">
-          <h2 className="font-heading font-bold text-3xl md:text-5xl mb-6">Ready to Unlock Your Potential?</h2>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto mb-10">
-            Schedule a consultation today to discuss your academic goals and how Newton School can help you achieve them.
-          </p>
-          <Button asChild size="lg" className="bg-white text-[#059669] hover:bg-gray-100 text-lg px-10 py-6 rounded-xl shadow-xl">
-            <Link to="/contact">Get Started Now</Link>
-          </Button>
+      {/* Stats Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#7C3AED]/5 to-[#06B6D4]/5" />
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: "15+", label: t('stats.yearsLabel'), icon: <Star size={24} /> },
+              { value: "500+", label: t('stats.studentsLabel'), icon: <Users size={24} /> },
+              { value: "98%", label: t('stats.acceptance'), icon: <Award size={24} /> },
+              { value: "95%", label: t('stats.satisfaction'), icon: <Trophy size={24} /> },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="text-center"
+              >
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#7C3AED]/10 to-[#06B6D4]/10 flex items-center justify-center mb-4 text-[#7C3AED]">
+                  {stat.icon}
+                </div>
+                <div className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-4xl bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] bg-clip-text text-transparent mb-2">{stat.value}</div>
+                <div className="text-sm text-[#64748B] font-medium">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <GradientCard className="p-12 md:p-16 text-center relative overflow-hidden">
+              {/* Background Pattern */}
+              <div className="absolute inset-0 opacity-10">
+                <div className="absolute top-0 left-0 w-40 h-40 border border-white/20 rounded-full" />
+                <div className="absolute bottom-0 right-0 w-60 h-60 border border-white/20 rounded-full" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-white/10 rounded-full" />
+              </div>
+
+              <div className="relative z-10">
+                <div className="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center mb-8">
+                  <Sparkles size={32} className="text-white" />
+                </div>
+                <h2 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-3xl md:text-4xl text-white mb-6 tracking-tight">
+                  {t('cta.title')}
+                </h2>
+                <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10">
+                  {t('cta.description')}
+                </p>
+                <Button asChild size="xl" variant="glass" className="bg-white text-[#7C3AED] hover:bg-white/90 border-0">
+                  <Link to="/contact" className="flex items-center gap-2">
+                    <span>{t('cta.button')}</span>
+                    <ArrowRight size={18} />
+                  </Link>
+                </Button>
+              </div>
+            </GradientCard>
+          </motion.div>
         </div>
       </section>
     </div>

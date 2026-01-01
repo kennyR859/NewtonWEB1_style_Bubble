@@ -2,26 +2,28 @@ import React, { useState } from 'react';
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { X, ZoomIn, Wifi, Coffee, Monitor } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-
-const PHOTOS = [
-  { src: "https://images.unsplash.com/photo-1762512346990-22d810fe4252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: "Quiet Study Library" },
-  { src: "https://images.unsplash.com/photo-1736066331063-3dcc2b02713f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: "Collaborative Classrooms" },
-  { src: "https://images.unsplash.com/photo-1562774053-701939374585?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: "Student Lounge" },
-  { src: "https://images.unsplash.com/photo-1598981493997-718839884648?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: "Computer Lab" },
-  { src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: "Seminar Room" },
-  { src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: "Individual Study Pods" }
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Facilities() {
+  const { t } = useLanguage();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const PHOTOS = [
+    { src: "https://images.unsplash.com/photo-1762512346990-22d810fe4252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: t('facilities.photo1') },
+    { src: "https://images.unsplash.com/photo-1736066331063-3dcc2b02713f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: t('facilities.photo2') },
+    { src: "https://images.unsplash.com/photo-1562774053-701939374585?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: t('facilities.photo3') },
+    { src: "https://images.unsplash.com/photo-1598981493997-718839884648?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: t('facilities.photo4') },
+    { src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: t('facilities.photo5') },
+    { src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", caption: t('facilities.photo6') }
+  ];
 
   return (
     <div className="font-body text-[#334155]">
       <div className="bg-[#1E3A5F] text-white py-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">Our Facilities</h1>
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">{t('facilities.page.title')}</h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            A modern, comfortable environment designed to maximize focus and learning.
+            {t('facilities.page.subtitle')}
           </p>
         </div>
       </div>
@@ -30,9 +32,9 @@ export default function Facilities() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Wifi, title: "High-Speed Wi-Fi", desc: "Campus-wide connectivity for digital learning." },
-              { icon: Monitor, title: "Modern Tech", desc: "Interactive smart boards and computer labs." },
-              { icon: Coffee, title: "Student Lounge", desc: "Relaxing areas for breaks and casual study." }
+              { icon: Wifi, title: t('facilities.wifi.title'), desc: t('facilities.wifi.desc') },
+              { icon: Monitor, title: t('facilities.tech.title'), desc: t('facilities.tech.desc') },
+              { icon: Coffee, title: t('facilities.lounge.title'), desc: t('facilities.lounge.desc') }
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-4 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
                 <div className="bg-blue-50 text-[#2563EB] p-3 rounded-lg">

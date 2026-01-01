@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Star, Quote, Award } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
+import { useLanguage } from '../context/LanguageContext';
 
 const STORIES = [
   {
@@ -71,6 +72,7 @@ function TrendingUpIcon() {
 }
 
 export default function SuccessStories() {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<'all' | 'admission' | 'improvement' | 'testimonial'>('all');
 
   const filteredStories = STORIES.filter(story => filter === 'all' || story.category === filter);
@@ -79,16 +81,16 @@ export default function SuccessStories() {
     <div className="font-body text-[#334155]">
       <div className="bg-[#1E3A5F] text-white py-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">Success Stories</h1>
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">{t('success.page.title')}</h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            Celebrating the achievements of our dedicated students.
+            {t('success.page.subtitle')}
           </p>
         </div>
       </div>
 
       <div className="bg-[#F8FAFC] border-b border-gray-100 py-12">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-sm font-bold tracking-widest text-[#64748B] uppercase mb-8">Trusted by students admitted to</p>
+          <p className="text-sm font-bold tracking-widest text-[#64748B] uppercase mb-8">{t('success.trusted')}</p>
           <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
             <span className="text-2xl font-serif font-bold text-[#A51C30]">HARVARD</span>
             <span className="text-2xl font-serif font-bold text-[#A31F34]">MIT</span>
@@ -108,28 +110,28 @@ export default function SuccessStories() {
               onClick={() => setFilter('all')}
               className={filter === 'all' ? "bg-[#1E3A5F]" : ""}
             >
-              All Stories
+              {t('success.filter.all')}
             </Button>
             <Button
               variant={filter === 'admission' ? "default" : "outline"}
               onClick={() => setFilter('admission')}
               className={filter === 'admission' ? "bg-[#1E3A5F]" : ""}
             >
-              College Admissions
+              {t('success.filter.admission')}
             </Button>
             <Button
               variant={filter === 'improvement' ? "default" : "outline"}
               onClick={() => setFilter('improvement')}
               className={filter === 'improvement' ? "bg-[#1E3A5F]" : ""}
             >
-              Score Improvements
+              {t('success.filter.improvement')}
             </Button>
             <Button
               variant={filter === 'testimonial' ? "default" : "outline"}
               onClick={() => setFilter('testimonial')}
               className={filter === 'testimonial' ? "bg-[#1E3A5F]" : ""}
             >
-              Testimonials
+              {t('success.filter.testimonial')}
             </Button>
           </div>
 
@@ -161,8 +163,8 @@ export default function SuccessStories() {
                           <div>
                             <h3 className="font-heading font-bold text-lg text-[#1E3A5F]">{story.name}</h3>
                             <p className="text-xs text-[#64748B] uppercase tracking-wide font-medium">
-                              {story.category === 'admission' ? `Class of ${story.year}` :
-                                story.category === 'improvement' ? 'Student' : story.role}
+                              {story.category === 'admission' ? `${t('success.classof')} ${story.year}` :
+                                story.category === 'improvement' ? t('success.student') : story.role}
                             </p>
                           </div>
                         </div>
@@ -171,7 +173,7 @@ export default function SuccessStories() {
                           <div className="bg-blue-50 p-4 rounded-xl mb-4">
                             <div className="flex items-center gap-2 text-[#2563EB] font-bold mb-1">
                               <Award size={18} />
-                              <span>Accepted to</span>
+                              <span>{t('success.accepted')}</span>
                             </div>
                             <p className="font-heading font-bold text-xl text-[#1E3A5F]">{story.university}</p>
                             <p className="text-sm text-[#64748B]">{story.major}</p>

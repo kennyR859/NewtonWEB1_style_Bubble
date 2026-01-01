@@ -5,15 +5,18 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../co
 import { Check, Users, User } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Curriculum() {
+  const { t } = useLanguage();
+
   return (
     <div className="font-body text-[#334155]">
       <div className="bg-[#1E3A5F] text-white py-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">Our Curriculum</h1>
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">{t('curriculum.page.title')}</h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            Comprehensive programs designed to challenge and inspire students at every grade level.
+            {t('curriculum.page.subtitle')}
           </p>
         </div>
       </div>
@@ -23,43 +26,43 @@ export default function Curriculum() {
           <Tabs defaultValue="math" className="w-full">
             <div className="flex justify-center mb-12">
               <TabsList className="grid w-full max-w-2xl grid-cols-4 bg-[#F1F5F9] p-1 rounded-xl h-auto">
-                <TabsTrigger value="math" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">Math</TabsTrigger>
-                <TabsTrigger value="science" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">Science</TabsTrigger>
-                <TabsTrigger value="english" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">English</TabsTrigger>
-                <TabsTrigger value="prep" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">Test Prep</TabsTrigger>
+                <TabsTrigger value="math" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">{t('curriculum.tab.math')}</TabsTrigger>
+                <TabsTrigger value="science" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">{t('curriculum.tab.science')}</TabsTrigger>
+                <TabsTrigger value="english" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">{t('curriculum.tab.english')}</TabsTrigger>
+                <TabsTrigger value="prep" className="py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg font-medium">{t('curriculum.tab.prep')}</TabsTrigger>
               </TabsList>
             </div>
 
             <div className="max-w-4xl mx-auto">
               <TabsContent value="math" className="space-y-8 animate-in fade-in-50 duration-500">
                 <div className="text-center mb-8">
-                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">Mathematics Program</h2>
-                  <p className="text-[#64748B]">From fundamental arithmetic to advanced calculus, we build a robust mathematical mindset.</p>
+                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">{t('curriculum.math.title')}</h2>
+                  <p className="text-[#64748B]">{t('curriculum.math.desc')}</p>
                 </div>
 
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="elementary">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">Elementary Math (Grades 1-5)</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.math.elementary')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      Focus on arithmetic operations, number sense, basic geometry, and word problems. We ensure students are comfortable with numbers and basic logic.
+                      {t('curriculum.math.elementary.desc')}
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="middle">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">Pre-Algebra & Algebra I (Grades 6-8)</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.math.middle')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      Introduction to variables, equations, functions, and graphing. Emphasis on algebraic thinking and problem-solving strategies.
+                      {t('curriculum.math.middle.desc')}
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="high">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">Geometry, Algebra II & Pre-Calculus</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.math.high')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      Advanced topics including proofs, trigonometry, polynomials, and complex numbers. Preparation for AP Calculus and standardized tests.
+                      {t('curriculum.math.high.desc')}
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="advanced">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">AP Calculus AB/BC</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.math.ap')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      College-level calculus covering limits, derivatives, integrals, and series. Rigorous practice for the AP exam.
+                      {t('curriculum.math.ap.desc')}
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
@@ -67,32 +70,32 @@ export default function Curriculum() {
 
               <TabsContent value="science" className="space-y-8 animate-in fade-in-50 duration-500">
                 <div className="text-center mb-8">
-                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">Science Program</h2>
-                  <p className="text-[#64748B]">Exploration and inquiry-based learning in Biology, Chemistry, and Physics.</p>
+                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">{t('curriculum.science.title')}</h2>
+                  <p className="text-[#64748B]">{t('curriculum.science.desc')}</p>
                 </div>
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="general">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">General Science (Grades 4-8)</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.science.general')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      An integrated approach to earth, life, and physical sciences. Hands-on experiments and observation.
+                      {t('curriculum.science.general.desc')}
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="biology">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">Biology & AP Biology</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.science.biology')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      Study of living organisms, cells, genetics, evolution, and ecology. Lab work and detailed analysis.
+                      {t('curriculum.science.biology.desc')}
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="chemistry">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">Chemistry & AP Chemistry</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.science.chemistry')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      Atomic structure, bonding, stoichiometry, and thermodynamics. Focus on quantitative analysis and chemical principles.
+                      {t('curriculum.science.chemistry.desc')}
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="physics">
-                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">Physics & AP Physics</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold text-[#1E3A5F]">{t('curriculum.science.physics')}</AccordionTrigger>
                     <AccordionContent className="text-[#64748B]">
-                      Mechanics, electricity, magnetism, and waves. Mathematical modeling of physical phenomena.
+                      {t('curriculum.science.physics.desc')}
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
@@ -100,24 +103,24 @@ export default function Curriculum() {
 
               <TabsContent value="english" className="space-y-8 animate-in fade-in-50 duration-500">
                 <div className="text-center mb-8">
-                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">English & Language Arts</h2>
-                  <p className="text-[#64748B]">Critical reading, persuasive writing, and vocabulary development.</p>
+                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">{t('curriculum.english.title')}</h2>
+                  <p className="text-[#64748B]">{t('curriculum.english.desc')}</p>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-[#1E3A5F]">Reading Comprehension</CardTitle>
+                      <CardTitle className="text-[#1E3A5F]">{t('curriculum.english.reading')}</CardTitle>
                     </CardHeader>
                     <CardContent className="text-[#64748B]">
-                      Strategies for analyzing complex texts, understanding themes, and inference. Exposure to classic and contemporary literature.
+                      {t('curriculum.english.reading.desc')}
                     </CardContent>
                   </Card>
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-[#1E3A5F]">Writing & Grammar</CardTitle>
+                      <CardTitle className="text-[#1E3A5F]">{t('curriculum.english.writing')}</CardTitle>
                     </CardHeader>
                     <CardContent className="text-[#64748B]">
-                      From sentence structure to essay composition. Focus on clarity, coherence, and argumentation. Creative and academic writing tracks.
+                      {t('curriculum.english.writing.desc')}
                     </CardContent>
                   </Card>
                 </div>
@@ -125,28 +128,28 @@ export default function Curriculum() {
 
               <TabsContent value="prep" className="space-y-8 animate-in fade-in-50 duration-500">
                 <div className="text-center mb-8">
-                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">Standardized Test Prep</h2>
-                  <p className="text-[#64748B]">Targeted strategies for SAT, ACT, SSAT, and ISEE.</p>
+                  <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-3">{t('curriculum.prep.title')}</h2>
+                  <p className="text-[#64748B]">{t('curriculum.prep.desc')}</p>
                 </div>
                 <Card className="bg-[#1E3A5F] text-white">
                   <CardContent className="p-8">
                     <div className="grid md:grid-cols-2 gap-8">
                       <div>
-                        <h3 className="font-heading font-bold text-2xl mb-4 text-[#059669]">SAT & ACT</h3>
+                        <h3 className="font-heading font-bold text-2xl mb-4 text-[#059669]">{t('curriculum.prep.satact')}</h3>
                         <ul className="space-y-3">
-                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> Full-length practice tests</li>
-                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> Personalized score analysis</li>
-                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> Time management strategies</li>
-                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> Intensive bootcamps available</li>
+                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> {t('curriculum.prep.full')}</li>
+                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> {t('curriculum.prep.analysis')}</li>
+                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> {t('curriculum.prep.time')}</li>
+                          <li className="flex items-center gap-2"><Check className="text-[#059669]" size={18} /> {t('curriculum.prep.bootcamp')}</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="font-heading font-bold text-2xl mb-4 text-[#3B82F6]">Admission Counseling</h3>
+                        <h3 className="font-heading font-bold text-2xl mb-4 text-[#3B82F6]">{t('curriculum.prep.counseling')}</h3>
                         <p className="text-gray-300 mb-4">
-                          Beyond testing, we guide students through the entire application process, including essay editing and interview prep.
+                          {t('curriculum.prep.counseling.desc')}
                         </p>
                         <Button asChild variant="secondary" className="w-full">
-                          <Link to="/contact">Schedule Assessment</Link>
+                          <Link to="/contact">{t('curriculum.prep.schedule')}</Link>
                         </Button>
                       </div>
                     </div>
@@ -160,22 +163,22 @@ export default function Curriculum() {
 
       <section className="py-20 bg-[#F8FAFC]">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-12 text-center">Flexible Learning Formats</h2>
+          <h2 className="font-heading font-bold text-3xl text-[#1E3A5F] mb-12 text-center">{t('curriculum.format.title')}</h2>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <Card className="border-t-4 border-t-[#2563EB]">
               <CardHeader className="text-center pb-2">
                 <div className="mx-auto bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mb-4 text-[#2563EB]">
                   <Users size={32} />
                 </div>
-                <CardTitle className="text-2xl font-bold text-[#1E3A5F]">Small Group Class</CardTitle>
-                <CardDescription>Collaborative learning environment</CardDescription>
+                <CardTitle className="text-2xl font-bold text-[#1E3A5F]">{t('curriculum.format.group.title')}</CardTitle>
+                <CardDescription>{t('curriculum.format.group.desc')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 pt-6">
                 <ul className="space-y-3">
-                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> 3-6 students per class</li>
-                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> Peer interaction and discussion</li>
-                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> Structured curriculum pace</li>
-                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> More affordable option</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> {t('curriculum.format.group.size')}</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> {t('curriculum.format.group.peer')}</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> {t('curriculum.format.group.pace')}</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#2563EB]" size={18} /> {t('curriculum.format.group.price')}</li>
                 </ul>
               </CardContent>
             </Card>
@@ -185,15 +188,15 @@ export default function Curriculum() {
                 <div className="mx-auto bg-green-50 w-16 h-16 rounded-full flex items-center justify-center mb-4 text-[#059669]">
                   <User size={32} />
                 </div>
-                <CardTitle className="text-2xl font-bold text-[#1E3A5F]">1:1 Private Tutoring</CardTitle>
-                <CardDescription>Fully customized attention</CardDescription>
+                <CardTitle className="text-2xl font-bold text-[#1E3A5F]">{t('curriculum.format.private.title')}</CardTitle>
+                <CardDescription>{t('curriculum.format.private.desc')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 pt-6">
                 <ul className="space-y-3">
-                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> 100% personalized curriculum</li>
-                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> Flexible scheduling</li>
-                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> Focus on specific weak areas</li>
-                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> Accelerated learning pace</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> {t('curriculum.format.private.custom')}</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> {t('curriculum.format.private.flex')}</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> {t('curriculum.format.private.weak')}</li>
+                  <li className="flex items-center gap-3"><Check className="text-[#059669]" size={18} /> {t('curriculum.format.private.fast')}</li>
                 </ul>
               </CardContent>
             </Card>
